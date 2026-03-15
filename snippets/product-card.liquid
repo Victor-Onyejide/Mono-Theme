@@ -1,0 +1,36 @@
+{%- liquid
+  assign target_product = card_product
+  assign product_form_id = 'quick-add-' | append: section.id | append: '-' | append: target_product.id
+-%}
+
+<article class="monolith-product-card monolith-reveal">
+  <a class="monolith-product-card__media" href="{{ target_product.url }}">
+    {%- if target_product.featured_image -%}
+      {{ target_product.featured_image | image_url: width: 960 | image_tag: loading: 'lazy', widths: '320, 480, 720, 960', sizes: '(min-width: 920px) 25vw, (min-width: 640px) 33vw, 50vw', alt: target_product.featured_image.alt | escape }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </a>
+
+  <div class="monolith-product-card__content">
+    <div class="monolith-product-card__meta">{{ target_product.vendor }}</div>
+    <h3><a href="{{ target_product.url }}">{{ target_product.title }}</a></h3>
+    {% render 'price', product_or_variant: target_product, use_variant: true %}
+
+    {%- if quick_add -%}
+      {%- assign first_variant = target_product.selected_or_first_available_variant -%}
+      <product-form>
+        {%- form 'product', target_product, id: product_form_id, class: 'monolith-quick-add-form' -%}
+          <input type="hidden" name="id" value="{{ first_variant.id }}">
+          <button type="submit" name="add" class="monolith-button monolith-button--ghost" {% unless first_variant.available %}disabled{% endunless %}>
+            {%- if first_variant.available -%}
+              Quick add
+            {%- else -%}
+              Sold out
+            {%- endif -%}
+          </button>
+        {%- endform -%}
+      </product-form>
+    {%- endif -%}
+  </div>
+</article>

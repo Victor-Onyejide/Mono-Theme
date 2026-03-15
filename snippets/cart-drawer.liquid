@@ -1,0 +1,46 @@
+<aside class="monolith-cart-drawer" data-cart-drawer aria-hidden="true">
+  <div class="monolith-cart-drawer__panel">
+    <div class="monolith-cart-drawer__header">
+      <h2>Cart</h2>
+      <button type="button" class="monolith-menu-toggle" data-cart-close aria-label="Close cart">
+        <span></span><span></span>
+      </button>
+    </div>
+
+    <div class="monolith-cart-drawer__body" data-cart-drawer-body>
+      {%- if cart.item_count == 0 -%}
+        <p>Your cart is empty.</p>
+      {%- else -%}
+        <form action="{{ routes.cart_url }}" method="post" novalidate>
+          <ul class="monolith-cart-list">
+            {%- for item in cart.items -%}
+              <li class="monolith-cart-item">
+                <a href="{{ item.url }}" class="monolith-cart-item__image">
+                  {%- if item.image -%}
+                    {{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: item.title | escape }}
+                  {%- endif -%}
+                </a>
+                <div class="monolith-cart-item__content">
+                  <a href="{{ item.url }}">{{ item.product.title }}</a>
+                  <div class="monolith-cart-item__meta">{{ item.variant.title }}</div>
+                  <div class="monolith-cart-item__row">
+                    <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="Quantity for {{ item.product.title | escape }}">
+                    <span>{{ item.final_line_price | money }}</span>
+                  </div>
+                </div>
+              </li>
+            {%- endfor -%}
+          </ul>
+          <button class="monolith-button monolith-button--full" type="submit" name="update">Update cart</button>
+        </form>
+      {%- endif -%}
+    </div>
+
+    <div class="monolith-cart-drawer__footer">
+      <p>Subtotal: {{ cart.total_price | money }}</p>
+      <a href="{{ routes.cart_url }}" class="monolith-button monolith-button--ghost monolith-button--full">View cart</a>
+      <a href="{{ routes.checkout_url }}" class="monolith-button monolith-button--full">Checkout</a>
+    </div>
+  </div>
+</aside>
+<div class="monolith-cart-drawer__overlay" data-cart-overlay hidden></div>

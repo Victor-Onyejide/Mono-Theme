@@ -1,0 +1,36 @@
+<section class="monolith-section">
+  <div class="monolith-shell">
+    <div class="monolith-heading">
+      <div class="monolith-heading__eyebrow">faq</div>
+      <div>
+        <h1>{{ page.title }}</h1>
+      </div>
+    </div>
+
+    <div class="monolith-faq-list">
+      {%- for block in section.blocks -%}
+        <details class="monolith-faq-item monolith-reveal" {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.question }}</summary>
+          <div>{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main FAQ",
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ item",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "What is your shipping timeline?" },
+        { "type": "textarea", "id": "answer", "label": "Answer", "default": "Orders usually ship within 1-2 business days." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Main FAQ", "blocks": [{ "type": "faq" }, { "type": "faq" }, { "type": "faq" }]}]
+}
+{% endschema %}

@@ -1,0 +1,32 @@
+<section class="monolith-section monolith-section--border">
+  <div class="monolith-shell">
+    <div class="monolith-form-card monolith-newsletter monolith-reveal">
+      <div class="monolith-heading">
+        <div class="monolith-heading__eyebrow">{{ section.settings.eyebrow }}</div>
+        <div>
+          <h2>{{ section.settings.title }}</h2>
+          <p>{{ section.settings.body }}</p>
+        </div>
+      </div>
+
+      {% form 'customer', class: 'monolith-newsletter-form' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <input type="email" name="contact[email]" placeholder="Email address" required>
+        <button class="monolith-button" type="submit">{{ section.settings.button_label }}</button>
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter signup",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "newsletter" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Stay in the loop" },
+    { "type": "textarea", "id": "body", "label": "Body", "default": "Get product drops, journal stories, and launch updates." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Subscribe" }
+  ],
+  "presets": [{ "name": "Newsletter signup" }]
+}
+{% endschema %}

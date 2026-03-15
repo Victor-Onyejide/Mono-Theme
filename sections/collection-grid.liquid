@@ -1,0 +1,38 @@
+<section class="monolith-section monolith-section--border">
+  <div class="monolith-shell">
+    <div class="monolith-heading">
+      <div class="monolith-heading__eyebrow">{{ section.settings.eyebrow }}</div>
+      <div><h2>{{ section.settings.title }}</h2></div>
+    </div>
+
+    <div class="monolith-collection-cards">
+      {%- for collection in collections limit: section.settings.collections_to_show -%}
+        <a class="monolith-collection-card monolith-reveal" href="{{ collection.url }}">
+          <div class="monolith-collection-card__media">
+            {%- if collection.featured_image -%}
+              {{ collection.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', alt: collection.title | escape }}
+            {%- else -%}
+              {{ 'collection-2' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+          <div class="monolith-collection-card__content">
+            <h3>{{ collection.title }}</h3>
+            <span>{{ collection.products_count }} products</span>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection grid",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "all collections" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Collection grid" },
+    { "type": "range", "id": "collections_to_show", "label": "Collections to show", "min": 2, "max": 12, "step": 1, "default": 6 }
+  ],
+  "presets": [{ "name": "Collection grid" }]
+}
+{% endschema %}

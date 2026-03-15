@@ -1,0 +1,54 @@
+<section class="monolith-section">
+  <div class="monolith-shell">
+    <header class="monolith-heading">
+      <div class="monolith-heading__eyebrow">collection</div>
+      <div>
+        <h1>{{ collection.title }}</h1>
+        {%- if collection.description != blank -%}
+          <p>{{ collection.description }}</p>
+        {%- endif -%}
+      </div>
+    </header>
+
+    {%- if section.settings.enable_filters and collection.filters != empty -%}
+      <form class="monolith-filters" id="CollectionFiltersForm">
+        {%- for filter in collection.filters -%}
+          <details class="monolith-filter-group">
+            <summary>{{ filter.label }}</summary>
+            {%- for filter_value in filter.values -%}
+              <label>
+                <input type="checkbox" name="{{ filter_value.param_name }}" value="{{ filter_value.value }}" {% if filter_value.active %}checked{% endif %}>
+                {{ filter_value.label }} ({{ filter_value.count }})
+              </label>
+            {%- endfor -%}
+          </details>
+        {%- endfor -%}
+        <button type="submit" class="monolith-button monolith-button--ghost">Apply</button>
+      </form>
+    {%- endif -%}
+
+    {% paginate collection.products by section.settings.products_per_page %}
+      <div class="monolith-products-grid">
+        {%- for product in collection.products -%}
+          {% render 'product-card', card_product: product, quick_add: true %}
+        {%- else -%}
+          <p>No products found.</p>
+        {%- endfor -%}
+      </div>
+
+      {%- if paginate.pages > 1 -%}
+        <nav class="monolith-pagination">{{ paginate | default_pagination }}</nav>
+      {%- endif -%}
+    {% endpaginate %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main collection",
+  "settings": [
+    { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 8, "max": 36, "step": 4, "default": 12 },
+    { "type": "checkbox", "id": "enable_filters", "label": "Enable filters", "default": true }
+  ]
+}
+{% endschema %}

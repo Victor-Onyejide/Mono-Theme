@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "announcement": { "type": "announcement-bar", "settings": {} },
+    "header": { "type": "site-header", "settings": {} },
+    "main": { "type": "main-product", "settings": {} },
+    "recommendations": { "type": "product-recommendations", "settings": {} },
+    "newsletter": { "type": "newsletter-signup", "settings": {} },
+    "footer": { "type": "site-footer", "settings": {} }
+  },
+  "order": ["announcement", "header", "main", "recommendations", "newsletter", "footer"]
+}

@@ -1,0 +1,74 @@
+<section class="monolith-section" data-product-section data-product-handle="{{ product.handle }}">
+  <div class="monolith-shell monolith-product-layout">
+    <div>
+      {% render 'product-gallery', product: product %}
+    </div>
+
+    <div class="monolith-product-info" data-sticky-product-info>
+      <div class="monolith-heading__eyebrow">{{ product.vendor }}</div>
+      <h1 class="monolith-product-title">{{ product.title }}</h1>
+      {% render 'price', product_or_variant: product, use_variant: true %}
+
+      {%- if section.settings.show_shipping_info -%}
+        <div class="monolith-shipping-block">{{ section.settings.shipping_text }}</div>
+      {%- endif -%}
+
+      {%- form 'product', product, class: 'monolith-product-form', data-product-form: '' -%}
+        {%- unless product.has_only_default_variant -%}
+          <div class="monolith-variants">
+            {%- for option in product.options_with_values -%}
+              <label>{{ option.name }}</label>
+              <select name="options[{{ option.name | escape }}]" data-variant-option>
+                {%- for value in option.values -%}
+                  <option value="{{ value | escape }}" {% if option.selected_value == value %}selected{% endif %}>{{ value }}</option>
+                {%- endfor -%}
+              </select>
+            {%- endfor -%}
+          </div>
+        {%- endunless -%}
+
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" data-variant-id>
+
+        <div class="monolith-product-form__row">
+          <label for="Quantity-{{ section.id }}" class="visually-hidden">Quantity</label>
+          <input id="Quantity-{{ section.id }}" type="number" name="quantity" value="1" min="1">
+          <button type="submit" class="monolith-button monolith-button--full" {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}>
+            {% if product.selected_or_first_available_variant.available %}Add to cart{% else %}Sold out{% endif %}
+          </button>
+        </div>
+      {%- endform -%}
+
+      {% render 'trust-badges' %}
+
+      {%- if product.description != blank -%}
+        <div class="monolith-product-description rte">{{ product.description }}</div>
+      {%- endif -%}
+
+      <div class="monolith-recently-viewed" data-recently-viewed></div>
+    </div>
+  </div>
+
+  <div class="monolith-sticky-atc" data-sticky-atc>
+    <div class="monolith-shell monolith-sticky-atc__inner">
+      <div>
+        <strong>{{ product.title }}</strong>
+        {% render 'price', product_or_variant: product, use_variant: true %}
+      </div>
+      <button type="button" class="monolith-button" data-sticky-atc-submit>Add to cart</button>
+    </div>
+  </div>
+</section>
+
+<script type="application/json" data-product-variants>
+  {{ product.variants | json }}
+</script>
+
+{% schema %}
+{
+  "name": "Main product",
+  "settings": [
+    { "type": "checkbox", "id": "show_shipping_info", "label": "Show shipping info", "default": true },
+    { "type": "textarea", "id": "shipping_text", "label": "Shipping info text", "default": "Ships in 1-2 business days. Free shipping above $100." }
+  ]
+}
+{% endschema %}

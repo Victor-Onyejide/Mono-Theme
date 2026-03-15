@@ -1,0 +1,38 @@
+<section class="monolith-section monolith-section--border">
+  <div class="monolith-shell">
+    <div class="monolith-heading">
+      <div class="monolith-heading__eyebrow">{{ section.settings.eyebrow }}</div>
+      <div><h2>{{ section.settings.title }}</h2></div>
+    </div>
+
+    <div class="monolith-benefits-grid">
+      {%- for block in section.blocks -%}
+        <article class="monolith-panel monolith-reveal" {{ block.shopify_attributes }}>
+          <div class="monolith-panel__eyebrow">{{ block.settings.heading }}</div>
+          <p>{{ block.settings.body }}</p>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand benefits",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "why customers choose us" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Quality you can trust" }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Carefully selected products" },
+        { "type": "textarea", "id": "body", "label": "Body", "default": "Every item is chosen for quality, everyday usefulness, and long-term value." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Brand benefits", "blocks": [{ "type": "benefit" }, { "type": "benefit" }, { "type": "benefit" }]}]
+}
+{% endschema %}

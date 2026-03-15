@@ -1,0 +1,59 @@
+<section class="monolith-section monolith-section--border">
+  <div class="monolith-shell">
+    <div class="monolith-heading">
+      <div class="monolith-heading__eyebrow">{{ section.settings.eyebrow }}</div>
+      <div>
+        <h2>{{ section.settings.title }}</h2>
+      </div>
+    </div>
+
+    <div class="monolith-artists-grid">
+      {%- for block in section.blocks -%}
+        {%- assign collection = block.settings.collection -%}
+        <a class="monolith-artist-card monolith-reveal" href="{{ collection.url | default: '#' }}" {{ block.shopify_attributes }}>
+          <div class="monolith-artist-card__image-wrap">
+            {%- if collection.featured_image -%}
+              {{ collection.featured_image | image_url: width: 1200 | image_tag: class: 'monolith-artist-card__image', loading: 'lazy', alt: collection.title | escape }}
+            {%- elsif block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 1200 | image_tag: class: 'monolith-artist-card__image', loading: 'lazy', alt: block.settings.fallback_title | escape }}
+            {%- elsif block.settings.image_url != blank -%}
+              <img class="monolith-artist-card__image" src="{{ block.settings.image_url }}" alt="{{ block.settings.fallback_title | escape }}" loading="lazy">
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg monolith-artist-card__image' }}
+            {%- endif -%}
+          </div>
+          <div class="monolith-artist-card__overlay">
+            <div class="monolith-artist-card__role">collection</div>
+            <h3>{{ collection.title | default: block.settings.fallback_title }}</h3>
+            <div class="monolith-tags">
+              <span>{{ collection.products_count | default: 0 }} products</span>
+            </div>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured collections",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "collections" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Shop by collection" }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "fallback_title", "label": "Fallback title", "default": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Fallback image" },
+        { "type": "url", "id": "image_url", "label": "Fallback image URL" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Featured collections", "blocks": [{ "type": "collection" }, { "type": "collection" }, { "type": "collection" }]}]
+}
+{% endschema %}

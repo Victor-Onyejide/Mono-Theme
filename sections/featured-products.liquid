@@ -1,0 +1,70 @@
+<section class="monolith-section monolith-section--border">
+  <div class="monolith-shell">
+    <div class="monolith-heading">
+      <div class="monolith-heading__eyebrow">{{ section.settings.eyebrow }}</div>
+      <div>
+        <h2>{{ section.settings.title }}</h2>
+      </div>
+    </div>
+
+    <div class="monolith-products-grid">
+      {%- if section.settings.collection != blank -%}
+        {%- for product in section.settings.collection.products limit: section.settings.products_to_show -%}
+          {% render 'product-card', card_product: product, quick_add: true %}
+        {%- endfor -%}
+      {%- else -%}
+        {%- if section.blocks.size > 0 -%}
+          {%- for block in section.blocks limit: section.settings.products_to_show -%}
+            <article class="monolith-product-card monolith-reveal" {{ block.shopify_attributes }}>
+              <div class="monolith-product-card__media">
+                {%- if block.settings.image != blank -%}
+                  {{ block.settings.image | image_url: width: 960 | image_tag: loading: 'lazy', widths: '320, 480, 720, 960', sizes: '(min-width: 920px) 25vw, (min-width: 640px) 33vw, 50vw', alt: block.settings.title | escape }}
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+              </div>
+              <div class="monolith-product-card__content">
+                <div class="monolith-product-card__meta">Demo product</div>
+                <h3>{{ block.settings.title | default: 'Placeholder product' }}</h3>
+              </div>
+            </article>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..section.settings.products_to_show) -%}
+            <article class="monolith-product-card monolith-reveal">
+              <div class="monolith-product-card__media">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+              <div class="monolith-product-card__content">
+                <div class="monolith-product-card__meta">Demo product</div>
+                <h3>Placeholder product {{ i }}</h3>
+              </div>
+            </article>
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured products",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "featured" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Featured products" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 2, "max": 12, "step": 1, "default": 4 }
+  ],
+  "blocks": [
+    {
+      "type": "placeholder_product",
+      "name": "Placeholder product",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Placeholder product" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Featured products" }]
+}
+{% endschema %}

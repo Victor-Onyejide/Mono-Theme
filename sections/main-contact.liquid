@@ -1,0 +1,35 @@
+<section class="monolith-section">
+  <div class="monolith-shell monolith-experience-grid">
+    <div>
+      <div class="monolith-heading">
+        <div class="monolith-heading__eyebrow">contact</div>
+        <div>
+          <h1>{{ page.title }}</h1>
+          <p>{{ section.settings.intro }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="monolith-form-card monolith-reveal">
+      {% form 'contact', class: 'monolith-form' %}
+        {% if form.posted_successfully? %}
+          <div class="monolith-form__message monolith-form__message--success">Thanks. We will get back to you soon.</div>
+        {% endif %}
+        {{ form.errors | default_errors }}
+        <input type="text" name="contact[name]" placeholder="Name">
+        <input type="email" name="contact[email]" placeholder="Email" required>
+        <textarea name="contact[body]" placeholder="Message"></textarea>
+        <button class="monolith-submit" type="submit">Send message</button>
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main contact",
+  "settings": [
+    { "type": "textarea", "id": "intro", "label": "Intro copy", "default": "Use this page for support, wholesale inquiries, and studio questions." }
+  ]
+}
+{% endschema %}

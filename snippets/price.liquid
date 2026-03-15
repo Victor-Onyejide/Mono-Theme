@@ -1,0 +1,15 @@
+{%- liquid
+  assign target = product_or_variant
+  if use_variant
+    assign target = product.selected_or_first_available_variant
+  endif
+-%}
+
+<div class="monolith-price" aria-live="polite">
+  {%- if target.compare_at_price > target.price -%}
+    <span class="monolith-price__current">{{ target.price | money }}</span>
+    <span class="monolith-price__compare">{{ target.compare_at_price | money }}</span>
+  {%- else -%}
+    <span class="monolith-price__current">{{ target.price | money }}</span>
+  {%- endif -%}
+</div>

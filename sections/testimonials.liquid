@@ -1,0 +1,38 @@
+<section class="monolith-section monolith-section--border">
+  <div class="monolith-shell">
+    <div class="monolith-heading">
+      <div class="monolith-heading__eyebrow">{{ section.settings.eyebrow }}</div>
+      <div><h2>{{ section.settings.title }}</h2></div>
+    </div>
+
+    <div class="monolith-reviews-grid">
+      {%- for block in section.blocks -%}
+        <blockquote class="monolith-review-card monolith-reveal" {{ block.shopify_attributes }}>
+          <p>"{{ block.settings.quote }}"</p>
+          <footer>{{ block.settings.author }}</footer>
+        </blockquote>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "customer feedback" },
+    { "type": "text", "id": "title", "label": "Title", "default": "What customers are saying" }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "The quality exceeded my expectations and everything arrived exactly as described." },
+        { "type": "text", "id": "author", "label": "Author", "default": "Verified customer" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Testimonials", "blocks": [{ "type": "testimonial" }, { "type": "testimonial" }, { "type": "testimonial" }]}]
+}
+{% endschema %}

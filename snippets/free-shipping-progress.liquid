@@ -1,0 +1,20 @@
+{%- liquid
+  assign threshold = threshold_amount | default: 10000
+  assign total = cart.total_price
+  assign remaining = threshold | minus: total
+  assign progress = total | times: 100 | divided_by: threshold
+  if progress > 100
+    assign progress = 100
+  endif
+-%}
+
+<div class="monolith-shipping-progress" data-shipping-progress data-threshold="{{ threshold }}">
+  {%- if remaining > 0 -%}
+    <p>You're {{ remaining | money }} away from free shipping.</p>
+  {%- else -%}
+    <p>You unlocked free shipping.</p>
+  {%- endif -%}
+  <div class="monolith-shipping-progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress }}">
+    <span style="width: {{ progress }}%;"></span>
+  </div>
+</div>

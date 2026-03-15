@@ -1,0 +1,23 @@
+<section class="monolith-section">
+  <div class="monolith-shell">
+    <div class="monolith-heading">
+      <div class="monolith-heading__eyebrow">404</div>
+      <div>
+        <h1>{{ section.settings.title }}</h1>
+        <p>{{ section.settings.body }}</p>
+        <a href="{{ routes.root_url }}" class="monolith-button">{{ section.settings.button_label }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main 404",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Page not found" },
+    { "type": "textarea", "id": "body", "label": "Body", "default": "The page you requested does not exist anymore." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Back to home" }
+  ]
+}
+{% endschema %}

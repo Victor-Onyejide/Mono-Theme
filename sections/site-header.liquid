@@ -1,0 +1,62 @@
+<header class="monolith-header">
+  {%- assign collections_menu = section.settings.collections_menu -%}
+  <div class="monolith-shell monolith-header__inner">
+    <a href="{{ routes.root_url }}" class="monolith-brand">{{ section.settings.brand_name }}</a>
+
+    <nav class="monolith-nav" aria-label="Primary">
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {%- endfor -%}
+      {%- if collections_menu != blank and collections_menu.links.size > 0 -%}
+        <details class="monolith-nav-dropdown">
+          <summary>{{ section.settings.collections_label }}</summary>
+          <div class="monolith-nav-dropdown__menu">
+            {%- for link in collections_menu.links -%}
+              <a href="{{ link.url }}">{{ link.title }}</a>
+            {%- endfor -%}
+          </div>
+        </details>
+      {%- endif -%}
+    </nav>
+
+    <div class="monolith-header__actions">
+      <a href="{{ routes.search_url }}" class="monolith-icon-link" aria-label="Search">Search</a>
+      <button type="button" class="monolith-icon-link" data-cart-trigger aria-controls="monolith-cart-drawer" aria-expanded="false">
+        Cart <span data-cart-count>{{ cart.item_count }}</span>
+      </button>
+      <button type="button" class="monolith-menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="monolith-mobile-nav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="monolith-mobile-nav" class="monolith-mobile-nav" data-mobile-nav>
+    {%- for link in section.settings.menu.links -%}
+      <a href="{{ link.url }}">{{ link.title }}</a>
+    {%- endfor -%}
+    {%- if collections_menu != blank and collections_menu.links.size > 0 -%}
+      <details class="monolith-mobile-nav__group">
+        <summary>{{ section.settings.collections_label }}</summary>
+        <div class="monolith-mobile-nav__submenu">
+          {%- for link in collections_menu.links -%}
+            <a href="{{ link.url }}">{{ link.title }}</a>
+          {%- endfor -%}
+        </div>
+      </details>
+    {%- endif -%}
+    <a href="{{ routes.search_url }}">Search</a>
+    <a href="{{ routes.cart_url }}">Cart ({{ cart.item_count }})</a>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Site header",
+  "settings": [
+    { "type": "text", "id": "brand_name", "label": "Brand name", "default": "monolith studio" },
+    { "type": "link_list", "id": "menu", "label": "Menu" },
+    { "type": "text", "id": "collections_label", "label": "Collections label", "default": "Shop by collections" },
+    { "type": "link_list", "id": "collections_menu", "label": "Collections menu" }
+  ]
+}
+{% endschema %}

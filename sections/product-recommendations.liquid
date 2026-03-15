@@ -1,0 +1,29 @@
+<section class="monolith-section monolith-section--border" data-recommendations-root data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.products_to_show }}">
+  <div class="monolith-shell">
+    <div class="monolith-heading">
+      <div class="monolith-heading__eyebrow">{{ section.settings.eyebrow }}</div>
+      <div><h2>{{ section.settings.title }}</h2></div>
+    </div>
+
+    {%- if recommendations.performed and recommendations.products_count > 0 -%}
+      <div class="monolith-products-grid">
+        {%- for recommended_product in recommendations.products -%}
+          {% render 'product-card', card_product: recommended_product, quick_add: true %}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product recommendations",
+  "templates": ["product"],
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "you may also like" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Recommended products" },
+    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 2, "max": 8, "step": 1, "default": 4 }
+  ],
+  "presets": [{ "name": "Product recommendations" }]
+}
+{% endschema %}

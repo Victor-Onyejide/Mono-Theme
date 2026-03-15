@@ -1,0 +1,25 @@
+<footer class="monolith-footer monolith-section--border">
+  <div class="monolith-shell monolith-footer__inner">
+    <div>
+      <div class="monolith-footer__eyebrow">{{ section.settings.brand_name }}</div>
+      <div class="monolith-footer__copy">{{ section.settings.copy }}</div>
+    </div>
+    <div>
+      {%- for link in section.settings.menu.links -%}
+        <a class="monolith-footer__link" href="{{ link.url }}">{{ link.title }}</a>
+      {%- endfor -%}
+      <p class="monolith-footer__copyright">© {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Site footer",
+  "settings": [
+    { "type": "text", "id": "brand_name", "label": "Brand name", "default": "monolith studio" },
+    { "type": "textarea", "id": "copy", "label": "Footer copy", "default": "Use this footer to share your store story and support details." },
+    { "type": "link_list", "id": "menu", "label": "Footer menu" }
+  ]
+}
+{% endschema %}

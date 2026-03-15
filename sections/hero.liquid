@@ -1,0 +1,76 @@
+<section class="monolith-section monolith-hero-home" data-monolith-root>
+  <div class="monolith-shell monolith-hero">
+    <div class="monolith-hero__copy monolith-reveal">
+      <div class="monolith-eyebrow">{{ section.settings.eyebrow }}</div>
+      <h1 class="monolith-title">
+        {{ section.settings.title_line_1 }}<br>
+        {{ section.settings.title_line_2 }}
+      </h1>
+      <p class="monolith-copy">{{ section.settings.body }}</p>
+      <div class="monolith-hero__actions">
+        {%- if section.settings.primary_label != blank and section.settings.primary_link != blank -%}
+          <a class="monolith-button" href="{{ section.settings.primary_link }}">{{ section.settings.primary_label }}</a>
+        {%- endif -%}
+        {%- if section.settings.secondary_label != blank and section.settings.secondary_link != blank -%}
+          <a class="monolith-button monolith-button--ghost" href="{{ section.settings.secondary_link }}">{{ section.settings.secondary_label }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="monolith-hero__visual monolith-reveal">
+      <div class="monolith-hero-media">
+        <div class="monolith-hero-media__frame">
+          {%- if section.settings.video != blank -%}
+            {{
+              section.settings.video
+              | video_tag:
+                class: 'monolith-hero-media__video',
+                autoplay: true,
+                loop: true,
+                muted: true,
+                controls: false,
+                image_size: '1600x'
+            }}
+          {%- elsif section.settings.poster_image != blank -%}
+            {{
+              section.settings.poster_image
+              | image_url: width: 1600
+              | image_tag:
+                class: 'monolith-hero-media__poster',
+                loading: 'eager',
+                widths: '480, 720, 960, 1200, 1600',
+                sizes: '(min-width: 920px) 42vw, 100vw',
+                alt: section.settings.title_line_1 | append: ' ' | append: section.settings.title_line_2 | escape
+            }}
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg monolith-hero-media__poster' }}
+          {%- endif -%}
+          <div class="monolith-hero-media__overlay"></div>
+          {%- if section.settings.media_caption != blank -%}
+            <div class="monolith-hero-media__caption">{{ section.settings.media_caption }}</div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "new arrivals" },
+    { "type": "text", "id": "title_line_1", "label": "Title line 1", "default": "MONO" },
+    { "type": "text", "id": "title_line_2", "label": "Title line 2", "default": "LITH" },
+    { "type": "textarea", "id": "body", "label": "Body", "default": "Use the same cinematic tone from the existing theme while showcasing products and key categories." },
+    { "type": "text", "id": "primary_label", "label": "Primary button label", "default": "Shop all" },
+    { "type": "url", "id": "primary_link", "label": "Primary button link" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary button label", "default": "Explore collections" },
+    { "type": "url", "id": "secondary_link", "label": "Secondary button link" },
+    { "type": "video", "id": "video", "label": "Hero video" },
+    { "type": "image_picker", "id": "poster_image", "label": "Fallback poster image" },
+    { "type": "text", "id": "media_caption", "label": "Media caption", "default": "New season drop" }
+  ],
+  "presets": [{ "name": "Hero section" }]
+}
+{% endschema %}

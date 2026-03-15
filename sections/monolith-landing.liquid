@@ -1,0 +1,279 @@
+<section class="monolith-page" data-monolith-root>
+  <div class="monolith-bg"></div>
+
+  <header class="monolith-header">
+    <div class="monolith-shell monolith-header__inner">
+      <a href="#hero" class="monolith-brand">{{ section.settings.brand_name }}</a>
+
+      <div class="monolith-header__meta">
+        <div class="monolith-time" data-time></div>
+        <div>{{ section.settings.location_label }}</div>
+        <button type="button" class="monolith-sound" data-sound-toggle>
+          <span class="sound-off">Sound off</span>
+          <span class="sound-on">Sound on</span>
+        </button>
+      </div>
+
+      <nav class="monolith-nav">
+        <a href="#artists">artists</a>
+        <a href="#studio">studio</a>
+        <a href="#experience">book experience</a>
+        <a href="#journal">blog</a>
+      </nav>
+
+      <button type="button" class="monolith-menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="monolith-mobile-nav">
+        <span></span><span></span>
+      </button>
+    </div>
+
+    <div id="monolith-mobile-nav" class="monolith-mobile-nav" data-mobile-nav>
+      <a href="#artists">artists</a>
+      <a href="#studio">studio</a>
+      <a href="#experience">book experience</a>
+      <a href="#journal">blog</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="monolith-hero monolith-shell">
+      <div class="monolith-hero__copy monolith-reveal">
+        <div class="monolith-eyebrow">{{ section.settings.hero_eyebrow }}</div>
+        <h1 class="monolith-title">
+          {{ section.settings.hero_title_line_1 }}<br>
+          {{ section.settings.hero_title_line_2 }}
+        </h1>
+        <p class="monolith-copy">{{ section.settings.hero_body }}</p>
+        <div class="monolith-hero__actions">
+          <a href="#experience" class="monolith-button">{{ section.settings.hero_button_label }}</a>
+          <div class="monolith-scroll-label">
+            <span>Keep Scrolling</span>
+            <span class="line"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="monolith-hero__visual">
+        <div class="monolith-3d-wrap" data-monolith-3d>
+          <div class="monolith-3d">
+            <div class="face face-front"></div>
+            <div class="face face-back"></div>
+            <div class="face face-left"></div>
+            <div class="face face-right"></div>
+            <div class="face face-top"></div>
+            <div class="face face-bottom"></div>
+            <div class="face face-gloss"></div>
+          </div>
+          <div class="monolith-glow"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="studio" class="monolith-section monolith-section--border">
+      <div class="monolith-shell">
+        <div class="monolith-heading">
+          <div class="monolith-heading__eyebrow">about</div>
+          <div>
+            <h2>{{ section.settings.about_title }}</h2>
+            <p>{{ section.settings.about_body }}</p>
+          </div>
+        </div>
+
+        <div class="monolith-info-grid">
+          <article class="monolith-panel monolith-reveal">
+            <div class="monolith-panel__eyebrow">our vision</div>
+            <p>{{ section.settings.vision_text }}</p>
+          </article>
+          <article class="monolith-panel monolith-reveal">
+            <div class="monolith-panel__eyebrow">sidenote</div>
+            <p>{{ section.settings.sidenote_text }}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="artists" class="monolith-section monolith-section--border">
+      <div class="monolith-shell">
+        <div class="monolith-heading">
+          <div class="monolith-heading__eyebrow">meet the artists</div>
+          <div>
+            <h2>{{ section.settings.artists_title }}</h2>
+            <p>{{ section.settings.artists_body }}</p>
+          </div>
+        </div>
+
+        <div class="monolith-artists-grid">
+          {% for block in section.blocks %}
+            {% if block.type == 'artist' %}
+              {% assign styles = block.settings.styles | split: ',' %}
+              <article class="monolith-artist-card monolith-reveal" {{ block.shopify_attributes }}>
+                <div class="monolith-artist-card__image-wrap">
+                  {% if block.settings.image != blank %}
+                    {{ block.settings.image | image_url: width: 1200 | image_tag: class: 'monolith-artist-card__image', loading: 'lazy', alt: block.settings.name }}
+                  {% elsif block.settings.image_url != blank %}
+                    <img class="monolith-artist-card__image" src="{{ block.settings.image_url }}" alt="{{ block.settings.name | escape }}" loading="lazy">
+                  {% endif %}
+                </div>
+                <div class="monolith-artist-card__overlay">
+                  <div class="monolith-artist-card__role">{{ block.settings.role }}</div>
+                  <h3>{{ block.settings.name }}</h3>
+                  <div class="monolith-tags">
+                    {% for style in styles %}
+                      {% assign trimmed_style = style | strip %}
+                      {% if trimmed_style != blank %}
+                        <span>{{ trimmed_style }}</span>
+                      {% endif %}
+                    {% endfor %}
+                  </div>
+                </div>
+              </article>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="monolith-section monolith-section--border">
+      <div class="monolith-shell monolith-experience-grid">
+        <div>
+          <div class="monolith-heading">
+            <div class="monolith-heading__eyebrow">book experience</div>
+            <div>
+              <h2>{{ section.settings.experience_title }}</h2>
+              <p>{{ section.settings.experience_body }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="monolith-form-card monolith-reveal">
+          {% form 'contact', class: 'monolith-form' %}
+            {% if form.posted_successfully? %}
+              <div class="monolith-form__message monolith-form__message--success">Thanks. Your inquiry was submitted.</div>
+            {% endif %}
+            {{ form.errors | default_errors }}
+            <input type="text" name="contact[name]" placeholder="Name">
+            <input type="email" name="contact[email]" placeholder="Email" required>
+            <textarea name="contact[body]" placeholder="Tell us about your idea"></textarea>
+            <button type="submit" class="monolith-submit">Submit Inquiry</button>
+          {% endform %}
+        </div>
+      </div>
+    </section>
+
+    <section class="monolith-section monolith-section--border">
+      <div class="monolith-shell">
+        <div class="monolith-heading">
+          <div class="monolith-heading__eyebrow">collectors say</div>
+          <div>
+            <h2>{{ section.settings.reviews_title }}</h2>
+          </div>
+        </div>
+
+        <div class="monolith-reviews-grid">
+          {% for block in section.blocks %}
+            {% if block.type == 'review' %}
+              <blockquote class="monolith-review-card monolith-reveal" {{ block.shopify_attributes }}>
+                <p>“{{ block.settings.text }}”</p>
+                <footer>{{ block.settings.author }}</footer>
+              </blockquote>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section id="journal" class="monolith-section monolith-section--border">
+      <div class="monolith-shell">
+        <div class="monolith-heading">
+          <div class="monolith-heading__eyebrow">latest news</div>
+          <div>
+            <h2>{{ section.settings.journal_title }}</h2>
+          </div>
+        </div>
+
+        <div class="monolith-journal-list">
+          {% for block in section.blocks %}
+            {% if block.type == 'journal' %}
+              <a class="monolith-journal-item" href="{% if block.settings.link != blank %}{{ block.settings.link }}{% else %}#{% endif %}" {{ block.shopify_attributes }}>
+                <div class="monolith-journal-item__tag">{{ block.settings.tag }}</div>
+                <div class="monolith-journal-item__title">{{ block.settings.title }}</div>
+                <div class="monolith-journal-item__meta">{{ block.settings.meta }}</div>
+              </a>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="monolith-footer monolith-section--border">
+    <div class="monolith-shell monolith-footer__inner">
+      <div>
+        <div class="monolith-footer__eyebrow">{{ section.settings.brand_name }}</div>
+        <div class="monolith-footer__copy">{{ section.settings.footer_text }}</div>
+      </div>
+      <div class="monolith-footer__copyright">© {{ 'now' | date: '%Y' }} — recreation demo</div>
+    </div>
+  </footer>
+</section>
+
+{% schema %}
+{
+  "name": "Monolith landing",
+  "settings": [
+    { "type": "text", "id": "brand_name", "label": "Brand name", "default": "monolith studio" },
+    { "type": "text", "id": "location_label", "label": "Location label", "default": "NYC" },
+    { "type": "text", "id": "hero_eyebrow", "label": "Hero eyebrow", "default": "# monolith" },
+    { "type": "text", "id": "hero_title_line_1", "label": "Hero title line 1", "default": "MONO" },
+    { "type": "text", "id": "hero_title_line_2", "label": "Hero title line 2", "default": "LITH" },
+    { "type": "textarea", "id": "hero_body", "label": "Hero body", "default": "Contemporary tattoo studio energy, reimagined with a cinematic landing page, a floating monolith centerpiece, and layered scroll choreography." },
+    { "type": "text", "id": "hero_button_label", "label": "Hero button label", "default": "Book Experience" },
+    { "type": "text", "id": "about_title", "label": "About title", "default": "A sculptural, gallery-like digital atmosphere." },
+    { "type": "textarea", "id": "about_body", "label": "About body", "default": "This recreation focuses on the same mood cues: stark black canvas, monumental typography, generous negative space, metallic 3D centerpiece, and restrained reveal animations that feel editorial instead of loud." },
+    { "type": "textarea", "id": "vision_text", "label": "Vision text", "default": "Transform stories into sharply executed visual statements with a premium, collaborative, studio-led experience." },
+    { "type": "textarea", "id": "sidenote_text", "label": "Sidenote text", "default": "The pacing is intentionally slow and immersive. Motion responds to scroll depth rather than competing for attention." },
+    { "type": "text", "id": "artists_title", "label": "Artists title", "default": "A roster section with quiet motion and strong image hierarchy." },
+    { "type": "textarea", "id": "artists_body", "label": "Artists body", "default": "Cards fade upward as they enter view, keep a grayscale editorial treatment by default, and reveal more life on hover—close to the feel of the reference site." },
+    { "type": "text", "id": "experience_title", "label": "Experience title", "default": "An immersive call-to-action block built like a luxury poster." },
+    { "type": "textarea", "id": "experience_body", "label": "Experience body", "default": "The original site leans heavily on atmosphere. This section mirrors that with oversized type, sparse copy, and high-contrast form treatment." },
+    { "type": "text", "id": "reviews_title", "label": "Reviews title", "default": "Minimal testimonial rhythm, large margins, and premium pacing." },
+    { "type": "text", "id": "journal_title", "label": "Journal title", "default": "Editorial cards to finish the scroll narrative." },
+    { "type": "textarea", "id": "footer_text", "label": "Footer text", "default": "77 Washington Avenue, Brooklyn, NYC, USA — recreated as a high-fidelity inspired landing page with approximate 3D and scroll behavior." }
+  ],
+  "blocks": [
+    {
+      "type": "artist",
+      "name": "Artist",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "Artist name" },
+        { "type": "text", "id": "role", "label": "Role", "default": "Resident Artist" },
+        { "type": "text", "id": "styles", "label": "Styles (comma-separated)", "default": "Fine Line, Minimal" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "url", "id": "image_url", "label": "Fallback image URL" }
+      ]
+    },
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "textarea", "id": "text", "label": "Review text", "default": "Add review text" },
+        { "type": "text", "id": "author", "label": "Author", "default": "Customer name" }
+      ]
+    },
+    {
+      "type": "journal",
+      "name": "Journal item",
+      "settings": [
+        { "type": "text", "id": "tag", "label": "Tag", "default": "Culture" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Add article title" },
+        { "type": "text", "id": "meta", "label": "Meta", "default": "3 min read" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Monolith landing"
+    }
+  ]
+}
+{% endschema %}

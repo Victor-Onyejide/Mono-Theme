@@ -1,0 +1,31 @@
+<section class="monolith-section">
+  <div class="monolith-shell monolith-experience-grid">
+    <div class="monolith-heading">
+      <div class="monolith-heading__eyebrow">account</div>
+      <div>
+        <h1>Log in</h1>
+        <p>Access your orders and saved account details.</p>
+      </div>
+    </div>
+
+    <div class="monolith-form-card monolith-reveal">
+      {% form 'customer_login', class: 'monolith-form' %}
+        {{ form.errors | default_errors }}
+        <label for="CustomerEmail-{{ section.id }}">Email</label>
+        <input id="CustomerEmail-{{ section.id }}" type="email" name="customer[email]" autocomplete="email" required>
+        <label for="CustomerPassword-{{ section.id }}">Password</label>
+        <input id="CustomerPassword-{{ section.id }}" type="password" name="customer[password]" autocomplete="current-password" required>
+        <button type="submit" class="monolith-submit">Log in</button>
+        <a class="monolith-text-link" href="{{ routes.account_recover_url }}">Forgot your password?</a>
+        <a class="monolith-text-link" href="{{ routes.account_register_url }}">Create account</a>
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main login",
+  "settings": []
+}
+{% endschema %}

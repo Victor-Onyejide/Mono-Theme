@@ -39,7 +39,9 @@
     <div class="monolith-cart-drawer__footer">
       <p>Subtotal: {{ cart.total_price | money }}</p>
       <a href="{{ routes.cart_url }}" class="monolith-button monolith-button--ghost monolith-button--full">View cart</a>
-      <a href="{{ routes.checkout_url }}" class="monolith-button monolith-button--full">Checkout</a>
+      <form action="{{ routes.cart_url }}" method="post">
+        <button type="submit" name="checkout" class="monolith-button monolith-button--full">Checkout</button>
+      </form>
     </div>
   </div>
 </aside>

@@ -16,9 +16,12 @@
           <div class="monolith-form__message monolith-form__message--success">Thanks. We will get back to you soon.</div>
         {% endif %}
         {{ form.errors | default_errors }}
-        <input type="text" name="contact[name]" placeholder="Name">
-        <input type="email" name="contact[email]" placeholder="Email" required>
-        <textarea name="contact[body]" placeholder="Message"></textarea>
+        <label for="ContactName-{{ section.id }}">Name</label>
+        <input id="ContactName-{{ section.id }}" type="text" name="contact[name]" autocomplete="name">
+        <label for="ContactEmail-{{ section.id }}">Email</label>
+        <input id="ContactEmail-{{ section.id }}" type="email" name="contact[email]" autocomplete="email" required>
+        <label for="ContactBody-{{ section.id }}">Message</label>
+        <textarea id="ContactBody-{{ section.id }}" name="contact[body]"></textarea>
         <button class="monolith-submit" type="submit">Send message</button>
       {% endform %}
     </div>

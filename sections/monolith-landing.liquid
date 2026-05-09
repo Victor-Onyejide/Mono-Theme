@@ -21,7 +21,7 @@
         <a href="#journal">blog</a>
       </nav>
 
-      <button type="button" class="monolith-menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="monolith-mobile-nav">
+      <button type="button" class="monolith-menu-toggle" data-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="monolith-mobile-nav">
         <span></span><span></span>
       </button>
     </div>
@@ -109,8 +109,8 @@
                 <div class="monolith-artist-card__image-wrap">
                   {% if block.settings.image != blank %}
                     {{ block.settings.image | image_url: width: 1200 | image_tag: class: 'monolith-artist-card__image', loading: 'lazy', alt: block.settings.name }}
-                  {% elsif block.settings.image_url != blank %}
-                    <img class="monolith-artist-card__image" src="{{ block.settings.image_url }}" alt="{{ block.settings.name | escape }}" loading="lazy">
+                  {% else %}
+                    {{ 'image' | placeholder_svg_tag: 'placeholder-svg monolith-artist-card__image' }}
                   {% endif %}
                 </div>
                 <div class="monolith-artist-card__overlay">
@@ -150,9 +150,12 @@
               <div class="monolith-form__message monolith-form__message--success">Thanks. Your inquiry was submitted.</div>
             {% endif %}
             {{ form.errors | default_errors }}
-            <input type="text" name="contact[name]" placeholder="Name">
-            <input type="email" name="contact[email]" placeholder="Email" required>
-            <textarea name="contact[body]" placeholder="Tell us about your idea"></textarea>
+            <label for="LandingContactName-{{ section.id }}">Name</label>
+            <input id="LandingContactName-{{ section.id }}" type="text" name="contact[name]" autocomplete="name">
+            <label for="LandingContactEmail-{{ section.id }}">Email</label>
+            <input id="LandingContactEmail-{{ section.id }}" type="email" name="contact[email]" autocomplete="email" required>
+            <label for="LandingContactBody-{{ section.id }}">Tell us about your idea</label>
+            <textarea id="LandingContactBody-{{ section.id }}" name="contact[body]"></textarea>
             <button type="submit" class="monolith-submit">Submit Inquiry</button>
           {% endform %}
         </div>
@@ -172,7 +175,7 @@
           {% for block in section.blocks %}
             {% if block.type == 'review' %}
               <blockquote class="monolith-review-card monolith-reveal" {{ block.shopify_attributes }}>
-                <p>“{{ block.settings.text }}”</p>
+                <p>"{{ block.settings.text }}"</p>
                 <footer>{{ block.settings.author }}</footer>
               </blockquote>
             {% endif %}
@@ -211,7 +214,7 @@
         <div class="monolith-footer__eyebrow">{{ section.settings.brand_name }}</div>
         <div class="monolith-footer__copy">{{ section.settings.footer_text }}</div>
       </div>
-      <div class="monolith-footer__copyright">© {{ 'now' | date: '%Y' }} — recreation demo</div>
+      <div class="monolith-footer__copyright">&copy; {{ 'now' | date: '%Y' }} - recreation demo</div>
     </div>
   </footer>
 </section>
@@ -232,12 +235,12 @@
     { "type": "textarea", "id": "vision_text", "label": "Vision text", "default": "Transform stories into sharply executed visual statements with a premium, collaborative, studio-led experience." },
     { "type": "textarea", "id": "sidenote_text", "label": "Sidenote text", "default": "The pacing is intentionally slow and immersive. Motion responds to scroll depth rather than competing for attention." },
     { "type": "text", "id": "artists_title", "label": "Artists title", "default": "A roster section with quiet motion and strong image hierarchy." },
-    { "type": "textarea", "id": "artists_body", "label": "Artists body", "default": "Cards fade upward as they enter view, keep a grayscale editorial treatment by default, and reveal more life on hover—close to the feel of the reference site." },
+    { "type": "textarea", "id": "artists_body", "label": "Artists body", "default": "Cards fade upward as they enter view, keep a grayscale editorial treatment by default, and reveal more life on hover-close to the feel of the reference site." },
     { "type": "text", "id": "experience_title", "label": "Experience title", "default": "An immersive call-to-action block built like a luxury poster." },
     { "type": "textarea", "id": "experience_body", "label": "Experience body", "default": "The original site leans heavily on atmosphere. This section mirrors that with oversized type, sparse copy, and high-contrast form treatment." },
     { "type": "text", "id": "reviews_title", "label": "Reviews title", "default": "Minimal testimonial rhythm, large margins, and premium pacing." },
     { "type": "text", "id": "journal_title", "label": "Journal title", "default": "Editorial cards to finish the scroll narrative." },
-    { "type": "textarea", "id": "footer_text", "label": "Footer text", "default": "77 Washington Avenue, Brooklyn, NYC, USA — recreated as a high-fidelity inspired landing page with approximate 3D and scroll behavior." }
+    { "type": "textarea", "id": "footer_text", "label": "Footer text", "default": "77 Washington Avenue, Brooklyn, NYC, USA - recreated as a high-fidelity inspired landing page with approximate 3D and scroll behavior." }
   ],
   "blocks": [
     {
@@ -247,8 +250,7 @@
         { "type": "text", "id": "name", "label": "Name", "default": "Artist name" },
         { "type": "text", "id": "role", "label": "Role", "default": "Resident Artist" },
         { "type": "text", "id": "styles", "label": "Styles (comma-separated)", "default": "Fine Line, Minimal" },
-        { "type": "image_picker", "id": "image", "label": "Image" },
-        { "type": "url", "id": "image_url", "label": "Fallback image URL" }
+        { "type": "image_picker", "id": "image", "label": "Image" }
       ]
     },
     {

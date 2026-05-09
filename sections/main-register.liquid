@@ -1,0 +1,34 @@
+<section class="monolith-section">
+  <div class="monolith-shell monolith-experience-grid">
+    <div class="monolith-heading">
+      <div class="monolith-heading__eyebrow">account</div>
+      <div>
+        <h1>Create account</h1>
+        <p>Save your details for faster checkout and order tracking.</p>
+      </div>
+    </div>
+
+    <div class="monolith-form-card monolith-reveal">
+      {% form 'create_customer', class: 'monolith-form' %}
+        {{ form.errors | default_errors }}
+        <label for="RegisterFirstName-{{ section.id }}">First name</label>
+        <input id="RegisterFirstName-{{ section.id }}" type="text" name="customer[first_name]" autocomplete="given-name">
+        <label for="RegisterLastName-{{ section.id }}">Last name</label>
+        <input id="RegisterLastName-{{ section.id }}" type="text" name="customer[last_name]" autocomplete="family-name">
+        <label for="RegisterEmail-{{ section.id }}">Email</label>
+        <input id="RegisterEmail-{{ section.id }}" type="email" name="customer[email]" autocomplete="email" required>
+        <label for="RegisterPassword-{{ section.id }}">Password</label>
+        <input id="RegisterPassword-{{ section.id }}" type="password" name="customer[password]" autocomplete="new-password" required>
+        <button type="submit" class="monolith-submit">Create account</button>
+        <a class="monolith-text-link" href="{{ routes.account_login_url }}">Log in instead</a>
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main register",
+  "settings": []
+}
+{% endschema %}

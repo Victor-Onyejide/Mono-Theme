@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "announcement": { "type": "announcement-bar", "settings": {} },
+    "header": { "type": "site-header", "settings": {} },
+    "main": { "type": "main-register", "settings": {} },
+    "footer": { "type": "site-footer", "settings": {} }
+  },
+  "order": ["announcement", "header", "main", "footer"]
+}

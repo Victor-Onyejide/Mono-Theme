@@ -1,7 +1,7 @@
 {%- liquid
   assign target = product_or_variant
-  if use_variant
-    assign target = product.selected_or_first_available_variant
+  if use_variant and product_or_variant.selected_or_first_available_variant != blank
+    assign target = product_or_variant.selected_or_first_available_variant
   endif
 -%}
 

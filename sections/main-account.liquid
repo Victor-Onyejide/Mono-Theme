@@ -1,0 +1,60 @@
+<section class="monolith-section">
+  <div class="monolith-shell">
+    <div class="monolith-heading">
+      <div class="monolith-heading__eyebrow">account</div>
+      <div>
+        <h1>Account</h1>
+        <p>{{ customer.email }}</p>
+      </div>
+    </div>
+
+    <div class="monolith-info-grid">
+      <article class="monolith-panel">
+        <div class="monolith-panel__eyebrow">orders</div>
+        {% paginate customer.orders by 10 %}
+          {%- if customer.orders.size > 0 -%}
+            <div class="monolith-account-list">
+              {%- for order in customer.orders -%}
+                <a href="{{ order.customer_url }}">
+                  <span>{{ order.name }}</span>
+                  <span>{{ order.created_at | date: '%b %d, %Y' }}</span>
+                  <span>{{ order.total_price | money }}</span>
+                </a>
+              {%- endfor -%}
+            </div>
+            {%- if paginate.pages > 1 -%}
+              <nav class="monolith-pagination">{{ paginate | default_pagination }}</nav>
+            {%- endif -%}
+          {%- else -%}
+            <p>No orders yet.</p>
+          {%- endif -%}
+        {% endpaginate %}
+      </article>
+
+      <article class="monolith-panel">
+        <div class="monolith-panel__eyebrow">details</div>
+        {%- if customer.default_address -%}
+          <p>
+            {{ customer.default_address.address1 }}<br>
+            {%- if customer.default_address.address2 != blank -%}{{ customer.default_address.address2 }}<br>{%- endif -%}
+            {{ customer.default_address.city }}{% if customer.default_address.province_code %}, {{ customer.default_address.province_code }}{% endif %}<br>
+            {{ customer.default_address.country }} {{ customer.default_address.zip }}
+          </p>
+        {%- else -%}
+          <p>No default address saved.</p>
+        {%- endif -%}
+        <div class="monolith-hero__actions">
+          <a class="monolith-button monolith-button--ghost" href="{{ routes.account_addresses_url }}">Manage addresses</a>
+          <a class="monolith-button" href="{{ routes.account_logout_url }}">Log out</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main account",
+  "settings": []
+}
+{% endschema %}

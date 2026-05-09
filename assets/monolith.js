@@ -189,17 +189,15 @@ function initCartDrawer() {
 function initProductGallery() {
   document.querySelectorAll('[data-product-gallery]').forEach((gallery) => {
     const main = gallery.querySelector('[data-gallery-main]');
-    const mainImage = main?.querySelector('img');
-    if (!main || !mainImage) return;
+    if (!main) return;
 
     gallery.querySelectorAll('[data-media-id]').forEach((thumb) => {
       thumb.addEventListener('click', () => {
-        const src = thumb.getAttribute('data-media-src');
         const mediaId = thumb.getAttribute('data-media-id');
-        if (!src || !mediaId) return;
+        const template = mediaId ? gallery.querySelector(`[data-media-template="${mediaId}"]`) : null;
+        if (!template) return;
 
-        mainImage.src = src;
-        mainImage.dataset.mediaId = mediaId;
+        main.innerHTML = template.innerHTML;
 
         gallery.querySelectorAll('[data-media-id]').forEach((btn) => {
           btn.classList.remove('is-active');
@@ -302,9 +300,15 @@ function initRecentlyViewed() {
   if (!handle) return;
 
   const storageKey = 'monolith:recently_viewed';
-  const current = JSON.parse(localStorage.getItem(storageKey) || '[]');
-  const next = [handle, ...current.filter((item) => item !== handle)].slice(0, 6);
-  localStorage.setItem(storageKey, JSON.stringify(next));
+  let next = [handle];
+
+  try {
+    const current = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    next = [handle, ...current.filter((item) => item !== handle)].slice(0, 6);
+    localStorage.setItem(storageKey, JSON.stringify(next));
+  } catch {
+    return;
+  }
 
   const target = productSection.querySelector('[data-recently-viewed]');
   if (!target) return;

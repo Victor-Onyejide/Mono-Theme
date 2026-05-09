@@ -32,7 +32,9 @@
         {%- else -%}
           {%- for i in (1..section.settings.products_to_show) -%}
             <article class="monolith-product-card monolith-reveal">
-              <div class="monolith-product-card__media">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+              <div class="monolith-product-card__media">
+                {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              </div>
               <div class="monolith-product-card__content">
                 <div class="monolith-product-card__meta">Demo product</div>
                 <h3>Placeholder product {{ i }}</h3>

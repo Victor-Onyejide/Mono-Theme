@@ -3,15 +3,37 @@
     <div class="monolith-product-gallery__main" data-gallery-main>
       {%- assign featured_media = product.selected_or_first_available_variant.featured_media | default: product.featured_media -%}
       {%- if featured_media -%}
-        {{ featured_media | image_url: width: 1400 | image_tag: class: 'monolith-product-gallery__image', loading: 'eager', widths: '480, 720, 960, 1200, 1400', sizes: '(min-width: 920px) 48vw, 100vw', alt: product.title | escape, data_media_id: featured_media.id }}
+        {%- case featured_media.media_type -%}
+          {%- when 'image' -%}
+            {{ featured_media | image_url: width: 1400 | image_tag: class: 'monolith-product-gallery__image', loading: 'eager', widths: '480, 720, 960, 1200, 1400', sizes: '(min-width: 920px) 48vw, 100vw', alt: product.title }}
+          {%- when 'video' -%}
+            {{ featured_media | video_tag: class: 'monolith-product-gallery__image', controls: true, image_size: '1400x' }}
+          {%- when 'external_video' -%}
+            {{ featured_media | external_video_tag: class: 'monolith-product-gallery__image' }}
+          {%- when 'model' -%}
+            {{ featured_media | model_viewer_tag: class: 'monolith-product-gallery__image', image_size: '1400x', reveal: 'interaction', toggleable: true }}
+        {%- endcase -%}
       {%- endif -%}
     </div>
 
     <div class="monolith-product-gallery__thumbs">
       {%- for media in product.media -%}
-        <button type="button" class="monolith-product-gallery__thumb{% if featured_media and media.id == featured_media.id %} is-active{% endif %}" data-media-id="{{ media.id }}" data-media-src="{{ media | image_url: width: 1400 }}">
-          {{ media | image_url: width: 240 | image_tag: loading: 'lazy', alt: product.title | escape }}
+        {%- assign preview_image = media.preview_image | default: media -%}
+        <button type="button" class="monolith-product-gallery__thumb{% if featured_media and media.id == featured_media.id %} is-active{% endif %}" data-media-id="{{ media.id }}" aria-label="View {{ product.title | escape }} media {{ forloop.index }}">
+          {{ preview_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: product.title }}
         </button>
+        <template data-media-template="{{ media.id }}">
+          {%- case media.media_type -%}
+            {%- when 'image' -%}
+              {{ media | image_url: width: 1400 | image_tag: class: 'monolith-product-gallery__image', loading: 'eager', widths: '480, 720, 960, 1200, 1400', sizes: '(min-width: 920px) 48vw, 100vw', alt: product.title }}
+            {%- when 'video' -%}
+              {{ media | video_tag: class: 'monolith-product-gallery__image', controls: true, image_size: '1400x' }}
+            {%- when 'external_video' -%}
+              {{ media | external_video_tag: class: 'monolith-product-gallery__image' }}
+            {%- when 'model' -%}
+              {{ media | model_viewer_tag: class: 'monolith-product-gallery__image', image_size: '1400x', reveal: 'interaction', toggleable: true }}
+          {%- endcase -%}
+        </template>
       {%- endfor -%}
     </div>
   </div>
